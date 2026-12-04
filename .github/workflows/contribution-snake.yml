@@ -1,0 +1,66 @@
+name: Contribution snake
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/contribution-snake.yml']
+  schedule:
+    - cron: '23 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Generate Vice City contribution animations
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=%23007482&color_dots=%23f3e8f5,%23f1a2c9,%23e761ac,%23b93088,%23731f6a
+            dist/snake-dark.svg?color_snake=%234dfbdf&color_dots=%23292241,%23612c78,%239b369e,%23df479e,%23ff83b7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish animations to the output branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/snake.svg
+          test -s dist/snake-dark.svg
+
+          gh auth setup-git
+          remote="https://github.com/$GITHUB_REPOSITORY.git"
+          git -C dist init -b output
+          git -C dist remote add origin "$remote"
+          git -C dist config user.name 'github-actions[bot]'
+          git -C dist config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          if git -C dist ls-remote --exit-code --heads origin output; then
+            git -C dist fetch --depth=1 origin output
+            git -C dist reset --mixed FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              exit "$status"
+            fi
+          fi
+
+          git -C dist add -- snake.svg snake-dark.svg
+          if git -C dist diff --cached --quiet; then
+            exit 0
+          fi
+          git -C dist commit -m 'Refresh contribution snake'
+          git -C dist push origin HEAD:refs/heads/output
