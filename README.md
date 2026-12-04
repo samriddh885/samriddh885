@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/vice-city.svg" width="900" alt="Vice City After Dark. A neon sunset over a palm-lined skyline." />
+  <img src="assets/vice-city-animated.svg" width="900" alt="Vice City After Dark. An animated neon sunset over a palm-lined skyline." />
 </p>
 
 <h1 align="center">Samriddh</h1>
@@ -31,8 +31,8 @@
 ## Contribution snake
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/samriddh885/samriddh885/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/samriddh885/samriddh885/output/snake.svg" alt="An animated neon snake eats the squares on Samriddh’s GitHub contribution calendar." />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/samriddh885/samriddh885/output/snake-arcade-dark.svg" />
+  <img src="https://raw.githubusercontent.com/samriddh885/samriddh885/output/snake-arcade.svg" alt="An animated neon snake eats the squares on Samriddh’s GitHub contribution calendar." />
 </picture>
 
 [View contribution activity](https://github.com/samriddh885#contribution-activity)
