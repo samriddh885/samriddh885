@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+<title id="title">Vice City After Dark</title><desc id="desc">An original neon sunset with a palm-lined skyline.</desc>
+<defs>
+  <linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#140d32"/><stop offset=".7" stop-color="#522151"/><stop offset="1" stop-color="#e45187"/></linearGradient>
+  <linearGradient id="sun" x2="0%" y2="100%"><stop stop-color="#ffcc92"/><stop offset="1" stop-color="#ff478a"/></linearGradient>
+  <linearGradient id="water" x2="0%" y2="100%"><stop stop-color="#3e164e"/><stop offset="1" stop-color="#110c2a"/></linearGradient>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="338" rx="22"/></clipPath>
+  <clipPath id="disc"><circle cx="734" cy="135" r="99"/></clipPath>
+  <pattern id="windows" width="11" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="3" height="2" fill="#ff99bc" opacity=".48"/></pattern>
+  <g id="palm">
+    <path d="M-4 112Q5 57-10 9L0 2Q17 56 7 113Z"/>
+    <path d="M-6 10Q-35-18-61 5Q-36-3-19 17Q-53 6-65 38Q-41 18-15 22Q-44 26-40 54Q-27 29-8 25Q12 30 19 52Q27 29 7 18Q36 16 49 38Q45 9 8 10Q29-5 53 5Q30-19 0 4Q-6-23-33-25Q-13-12-6 10Z"/>
+  </g>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="960" height="340" fill="url(#sky)"/>
+  <path d="M0 240H960V340H0Z" fill="url(#water)"/>
+  <g clip-path="url(#disc)"><rect x="635" y="36" width="198" height="199" fill="url(#sun)"/><path d="M630 147H838M630 161H838M630 177H838M630 195H838M630 216H838" stroke="#8b305f" stroke-width="5"/></g>
+  <path d="M518 239v-27h30v-22h34v49h18v-47h24v-12h49v59h19v-30h32v30h22v-72h10v-8h26v8h10v72h14v-40h36v-18h19v58h20v-25h25v25h54v10H516Z" id="city" fill="#20102d"/>
+  <path d="M530 239v-27h18v-22h34v49h18v-47h24v-12h49v59h19v-30h32v30h22v-72h46v72h14v-40h36v-18h19v58h20v-25h25v25Z" fill="url(#windows)"/>
+  <path d="M0 250H960M590 266h245m-208 12h265m-364 12h190m55 15h134m-426 14h302" stroke="#ff73b2" stroke-opacity=".42"/>
+  <path d="M26 322H932" stroke="#4dfbdf" stroke-opacity=".62"/>
+  <use href="#palm" transform="translate(888 106) scale(1.28)" fill="#170d29"/>
+  <use href="#palm" transform="translate(920 174) scale(.77)" fill="#170d29"/>
+  <use href="#palm" transform="translate(545 177) scale(.61)" fill="#210e2f"/>
+  <text x="55" y="79" fill="#72ffeb" font-family="monospace" font-size="16" letter-spacing="5">SAMRIDDH / GITHUB</text>
+  <text x="49" y="170" fill="#39133f" font-family="Arial,sans-serif" font-style="italic" font-weight="900" font-size="89">VICE CITY</text>
+  <text x="47" y="164" fill="#fff0e4" font-family="Arial,sans-serif" font-style="italic" font-weight="900" font-size="89">VICE CITY</text>
+  <text x="55" y="216" fill="#ff9bc7" font-family="monospace" font-weight="bold" font-size="25" letter-spacing="10">AFTER DARK</text>
+  <path d="M55 244h289" stroke="#4dfbdf" stroke-width="2"/>
+</g>
+<rect x="1" y="1" width="958" height="338" rx="22" fill="none" stroke="#a95096" stroke-width="2"/>
+</svg>
